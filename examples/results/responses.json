@@ -1,0 +1,110 @@
+[
+  {
+    "operation": "POST /api/convert",
+    "files": [
+      "route.docx"
+    ],
+    "format": "pdf",
+    "status": 201,
+    "response": {
+      "id": "a39e8b645e7b4587b3f3f9e13eaafef8",
+      "filename": "route.pdf",
+      "format": "pdf",
+      "size_bytes": 127955,
+      "download_url": "/api/files/a39e8b645e7b4587b3f3f9e13eaafef8",
+      "expires_at": "2026-12-22T11:34:06.503478Z"
+    },
+    "download_status": 200,
+    "media_type": "application/pdf",
+    "saved_as": "route.pdf"
+  },
+  {
+    "operation": "POST /api/convert",
+    "files": [
+      "lake.png"
+    ],
+    "format": "jpeg",
+    "status": 201,
+    "response": {
+      "id": "7fb5a35a1a0f4c13810b91ce2058af30",
+      "filename": "lake.jpeg",
+      "format": "jpeg",
+      "size_bytes": 78736,
+      "download_url": "/api/files/7fb5a35a1a0f4c13810b91ce2058af30",
+      "expires_at": "2026-12-22T11:34:06.566628Z"
+    },
+    "download_status": 200,
+    "media_type": "image/jpeg",
+    "saved_as": "lake.jpeg"
+  },
+  {
+    "operation": "POST /api/convert",
+    "files": [
+      "lake.jpeg"
+    ],
+    "format": "png",
+    "status": 201,
+    "response": {
+      "id": "ee0992abfa7f4924a19da85ea56a297c",
+      "filename": "lake.png",
+      "format": "png",
+      "size_bytes": 304728,
+      "download_url": "/api/files/ee0992abfa7f4924a19da85ea56a297c",
+      "expires_at": "2026-12-22T11:34:06.706627Z"
+    },
+    "download_status": 200,
+    "media_type": "image/png",
+    "saved_as": "restored.png"
+  },
+  {
+    "operation": "POST /api/batch",
+    "files": [
+      "lake.png",
+      "lake.jpg"
+    ],
+    "format": "webp",
+    "status": 201,
+    "response": {
+      "id": "4af51541532245a3b0135ac28e33f373",
+      "filename": "batch.zip",
+      "format": "zip",
+      "size_bytes": 78108,
+      "download_url": "/api/files/4af51541532245a3b0135ac28e33f373",
+      "expires_at": "2026-12-22T11:34:06.938626Z"
+    },
+    "download_status": 200,
+    "media_type": "application/zip",
+    "saved_as": "batch.zip"
+  },
+  {
+    "operation": "POST /api/merge",
+    "files": [
+      "route.pdf",
+      "checklist.pdf"
+    ],
+    "status": 201,
+    "response": {
+      "id": "24912c3394e34a83b86b76f78ecb3521",
+      "filename": "merged.pdf",
+      "format": "pdf",
+      "size_bytes": 269815,
+      "download_url": "/api/files/24912c3394e34a83b86b76f78ecb3521",
+      "expires_at": "2026-12-22T11:34:06.958626Z"
+    },
+    "download_status": 200,
+    "media_type": "application/pdf",
+    "saved_as": "merged.pdf"
+  },
+  {
+    "operation": "POST /api/convert",
+    "files": [
+      "unsupported.txt"
+    ],
+    "format": "pdf",
+    "status": 415,
+    "response": {
+      "code": "unsupported_input",
+      "message": "Формат не поддерживается. Выберите DOCX, PNG, JPEG или WebP."
+    }
+  }
+]

@@ -1,0 +1,19 @@
+services:
+  converter:
+    build: .
+    ports:
+      - "127.0.0.1:3001:3000"
+    environment:
+      FILE_TTL_SECONDS: ${FILE_TTL_SECONDS:-3600}
+    volumes:
+      - results:/app/data
+    init: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 1g
+    pids_limit: 128
+
+volumes:
+  results:

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ed">
+  <title>Смена — Конвертер файлов</title>
+  <link rel="icon" href="/static/logo.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="file" viewBox="0 0 24 24"><path d="M5 2.5h9L20 9v12.5H5zM14 3v6h5M9 13h7m-7 4h5"/></symbol>
+  <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7.5 10-5 10 5-10 5zM2 12l10 5 10-5M2 16.5l10 5 10-5"/></symbol>
+  <symbol id="join" viewBox="0 0 24 24"><path d="M5 21v-3q0-3 4-5c3-1.5 3-4 3-6V3m7 18v-3q0-3-4-5c-3-1.5-3-4-3-6M7 8l5-5 5 5"/></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3M6.5 8.5 12 3l5.5 5.5M3 15v6h18v-6"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="historyIcon" viewBox="0 0 24 24"><path d="M2.5 4v6H8M3 9.8a9.3 9.3 0 1 1 1.1 7M12 7v5l3.5 2"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="downloadIcon" viewBox="0 0 24 24"><path d="M12 2v13M6 9l6 6 6-6M3 16v5h18v-5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .5-1 2m0 2.2v1.5"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
+  <symbol id="cross" viewBox="0 0 20 20"><path d="M10 2v16M2 10h16"/></symbol>
+</svg>
+<header>
+  <div class="wrap masthead">
+    <a href="./" id="home" class="wordmark"><img src="/static/logo.svg" alt="" width="40" height="40">Смена</a>
+    <nav aria-label="Навигация">
+      <a href="/docs" target="_blank" rel="noopener">API<svg><use href="#external"/></svg></a>
+      <button id="help"><svg><use href="#question"/></svg>Справка</button>
+      <button id="history"><svg><use href="#historyIcon"/></svg>История<span id="count" hidden></span></button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Конвертер файлов<span aria-hidden="true"></span></h1>
+  <section aria-label="Обработка файлов">
+    <div class="tabs" role="group" aria-label="Режим">
+      <button data-mode="convert" aria-pressed="true"><svg><use href="#file"/></svg>Один файл</button>
+      <button data-mode="batch" aria-pressed="false"><svg><use href="#stack"/></svg>Пакетом</button>
+      <button data-mode="merge" aria-pressed="false"><svg><use href="#join"/></svg>Объединить PDF</button>
+    </div>
+    <div class="window">
+      <input type="file" id="picker" accept=".docx,.png,.jpg,.jpeg,.webp" hidden>
+      <div id="drop" class="surface">
+        <div class="computer"><img src="/static/computer.svg" alt="" width="344" height="244" draggable="false"></div>
+        <div class="prompt">
+          <h2 id="dropTitle">Перетащите файл сюда</h2>
+          <p id="details">DOCX, PNG, JPEG или WebP до 20 МБ</p>
+          <button id="choose" class="primary"><svg><use href="#upload"/></svg><span>Выбрать файл</span></button>
+        </div>
+      </div>
+      <div id="selected" class="workspace" hidden>
+        <div class="queue">
+          <div class="split">
+            <h2 id="caption">Исходный файл</h2>
+            <button id="add" class="plain"></button>
+          </div>
+          <ol id="filelist"></ol>
+        </div>
+        <div class="settings">
+          <fieldset id="choices">
+            <legend>Формат результата</legend>
+            <div id="formats"></div>
+          </fieldset>
+          <h2 id="mergeTitle" hidden>Порядок страниц</h2>
+          <p id="hint"></p>
+          <button id="go" class="primary"><span>Конвертировать</span><svg><use href="#next"/></svg></button>
+        </div>
+      </div>
+      <div id="done" class="surface" hidden>
+        <div id="resultArt"></div>
+        <div class="prompt">
+          <h2 tabindex="-1" id="outTitle">Файл готов</h2>
+          <p id="summary"></p>
+          <a id="download" class="primary" download><svg><use href="#downloadIcon"/></svg><span>Скачать</span></a>
+        </div>
+      </div>
+      <div id="feedback" role="status" hidden></div>
+      <div class="bar" id="examples">
+        <span>Примеры</span>
+        <div id="sampleFiles"></div>
+      </div>
+      <div class="bar" id="actions" hidden>
+        <button id="reset" class="plain">Сбросить</button>
+        <span id="status"></span>
+      </div>
+    </div>
+  </section>
+  <div class="footnote">
+    <span><svg><use href="#clock"/></svg><span id="ttl">Результаты хранятся временно</span></span>
+    <button id="limits" class="plain">Форматы и ограничения<svg><use href="#plus"/></svg></button>
+  </div>
+  <noscript>Для загрузки файлов включите JavaScript в браузере.</noscript>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="split"><h2 id="guideTitle">Справка</h2>
+    <button class="icon-button" data-close aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+  </div>
+  <div id="guideBody">
+    <div id="instructions">
+      <p>Выберите режим и перетащите файлы в окно. Для проверки можно нажать на любой пример под областью загрузки.</p>
+      <p>Укажите формат и запустите обработку. Чтобы сохранить результат на устройстве, нажмите «Скачать». Пока ссылка действует, её можно открыть в истории этой вкладки.</p>
+    </div>
+    <h3 id="limitTitle">Форматы и ограничения</h3>
+    <dl>
+      <dt>Документы</dt><dd>DOCX в PDF. Вставьте внешние изображения в документ, уберите макросы и защиту паролем.</dd>
+      <dt>Изображения</dt><dd>PNG, JPEG и WebP в обоих направлениях. До 20 млн пикселей, без анимации. При экспорте в JPEG прозрачный фон станет белым.</dd>
+      <dt>Пакетом</dt><dd>До 10 файлов с общим выходным форматом. Результаты сохраняются в ZIP.</dd>
+      <dt>Объединить PDF</dt><dd>От 2 до 10 PDF без пароля. До 300 страниц в сумме. Порядок файлов можно менять стрелками.</dd>
+    </dl>
+    <p>Лимит одного файла — 20 МиБ. Общий размер запроса с полями формы — до 50 МиБ.</p>
+    <a href="/docs" target="_blank" rel="noopener" class="plain">Документация API <svg><use href="#external"/></svg></a>
+  </div>
+</dialog>
+<dialog id="recent" aria-labelledby="recentTitle">
+  <div class="split"><h2 id="recentTitle">История</h2>
+    <button class="icon-button" data-close aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+  </div>
+  <div id="recentBody">
+    <p id="recentIntro"></p>
+    <ul id="recentList"></ul>
+    <button id="clear" class="plain" hidden>Очистить список</button>
+  </div>
+</dialog>
+</body>
+</html>
